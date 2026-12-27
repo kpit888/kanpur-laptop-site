@@ -6,19 +6,17 @@
     <!-- Favicon Tags (NOT inside script) -->
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-48.png">
 
+    <!-- Logo Schema (inside script) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "KPIT Solutions",
+      "url": "https://kanpurlaptoponrent.com",
+      "logo": "https://kanpurlaptoponrent.com/favicon-48.png"
+    }
+    </script>
 
-<!-- Logo Schema (inside script) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "KPIT Solutions",
-  "url": "https://kanpurlaptoponrent.com",
-  "logo": "https://kanpurlaptoponrent.com/favicon-48.png"
-}
-</script>
-
-<!-------------->
     <title>Affordable Laptops on Rent | Laptop Rental Services in Kanpur | Computer Rental Kanpur</title>
     <link rel="icon" type="image/png" href="favicon-48.png">
     <meta name="description" content="KPIT Solutions offers professional laptop rental services in Kanpur. Rent business laptops, MacBooks, and computers in Sisamau, Yashoda Nagar, GT Road, Kidwai Nagar, Mithapur, and all Kanpur areas. Best corporate laptop rental company in Kanpur.">
@@ -142,6 +140,36 @@
         
         .btn-primary:hover {
             background-color: var(--primary-blue);
+        }
+
+        /* MacBook Availability Status */
+        .mac-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        
+        .mac-badge.available {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .mac-badge.not-available {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .btn-not-available {
+            background-color: #d32f2f !important;
+            color: #ffffff !important;
+            cursor: not-allowed;
+            pointer-events: none;
+            opacity: 0.9;
         }
         
         /* Hero Section */
@@ -354,14 +382,14 @@
         
         .laptop-details h3 {
             color: var(--primary-blue);
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             font-size: 1.2rem;
         }
         
         .laptop-specs {
             color: var(--medium-gray);
             font-size: 0.9rem;
-            margin-bottom: 15px;
+            margin: 12px 0 15px;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -379,6 +407,7 @@
             justify-content: space-between;
             align-items: center;
             margin-top: 15px;
+            gap: 10px;
         }
         
         .price-amount {
@@ -603,6 +632,16 @@
         .footer-column a:hover {
             color: var(--white);
         }
+
+        .message-btn {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: var(--white) !important;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
         
         .contact-info {
             display: flex;
@@ -647,7 +686,7 @@
         }
         
         .seo-keywords {
-            display: none; /* Hidden for SEO but readable by search engines */
+            display: none;
         }
         
         /* Mobile Responsive */
@@ -696,7 +735,6 @@
         <div class="container header-content">
             <div class="logo">
                 <img src="final.png" alt="KPIT Solutions" style="height: 3rem; width: auto;">
-
                 <div>
                     <h1>Laptops on <span>Rent</span></h1>
                     <div class="location">Corporate Laptop Rental Services in Kanpur</div>
@@ -720,20 +758,20 @@
                     <i class="fas fa-phone-alt"></i> Call Now
                 </a>
             </div>
-         </header>
+        </div>
+    </header>
 
-     <!-- Hero Section -->
+    <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container hero-content">
-            
-        <div class="hero-text">
+            <div class="hero-text">
                 <h1>Corporate Laptop Rental Services in Kanpur</h1>
                 <p>Rent high-performance business laptops in Kanpur with flexible monthly rental plans. Serving Sisamau, Yashoda Nagar, GT Road, Kidwai Nagar, Mithapur, and all Kanpur areas. Next-day delivery, full support & easy upgrades.</p>
                 
-               <!-- <div class="search-box">
+                <!-- <div class="search-box">
                     <input type="text" placeholder="Search for laptop models, brands, or specifications...">
                     <button class="btn btn-primary">Search Laptops</button>
-                </div>--!>
+                </div> -->
                 
                 <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
                     <span style="background-color: rgba(255,255,255,0.2); padding: 8px 15px; border-radius: 20px;">
@@ -762,12 +800,13 @@
                                 <p style="color: var(--medium-gray); margin: 5px 0 0;">M3 Pro, 36GB RAM, 1TB SSD</p>
                             </div>
                         </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
                             <div>
                                 <div style="font-size: 1.8rem; font-weight: bold; color: var(--accent-blue);">₹8,990<span style="font-size: 1rem; color: var(--medium-gray);">/month</span></div>
-                                <div style="font-size: 0.9rem; color: var(--medium-gray);">Available for Rent in Kanpur</div>
+                                <div class="mac-subtext" style="font-size: 0.9rem; color: var(--medium-gray);">Available for Rent in Kanpur</div>
+                                <span class="mac-status-badge mac-badge available">● Available</span>
                             </div>
-                            <a href="tel:+919305491430" class="btn btn-primary">Call to Rent</a>
+                            <a href="tel:+919305491430" class="btn btn-primary mac-rent-btn">Call to Rent</a>
                         </div>
                     </div>
                 </div>
@@ -840,6 +879,7 @@
                     <h4>Apple</h4>
                     <div class="brand-price">From ₹6,400/month</div>
                     <p>MacBook Rental Kanpur</p>
+                    <span class="mac-status-badge mac-badge available">● Available</span>
                 </div>
                 
                 <div class="brand-item">
@@ -882,7 +922,8 @@
                     </div>
                     <div class="laptop-details">
                         <h3>Apple MacBook Pro 16"</h3>
-                        <p>M3 Pro chip, 36GB RAM, 1TB SSD</p>
+                        <span class="mac-status-badge mac-badge available">● Available</span>
+                        <p style="margin-top: 8px;">M3 Pro chip, 36GB RAM, 1TB SSD</p>
                         <div class="laptop-specs">
                             <span>16-inch</span>
                             <span>36GB RAM</span>
@@ -890,7 +931,7 @@
                         </div>
                         <div class="laptop-price">
                             <div class="price-amount">₹8,990<span style="font-size: 1rem; color: var(--medium-gray);">/month</span></div>
-                            <a href="tel:+919305491430" class="btn btn-primary">Call to Rent</a>
+                            <a href="tel:+919305491430" class="btn btn-primary mac-rent-btn">Call to Rent</a>
                         </div>
                     </div>
                 </div>
@@ -1103,7 +1144,7 @@
                 </div>
                 
                 <div class="testimonial-card">
-                    <div class="testimential-text">
+                    <div class="testimonial-text">
                         "As a student in Civil Lines Kanpur, I needed a laptop for my final year project. KPIT's affordable rental plan with monthly payment was perfect. Delivery was on time and the laptop worked flawlessly."
                     </div>
                     <div class="testimonial-author">
@@ -1252,7 +1293,7 @@
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <p>E-237 Swarn Jayanti Vihar Sector-7</p>
-                                <p>Yashoda Nagar,Kanpur City,Uttar Pradesh 208011</p>
+                                <p>Yashoda Nagar, Kanpur City, Uttar Pradesh 208011</p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -1276,22 +1317,54 @@
     </div>
 
     <script>
-        // FAQ Toggle Functionality
         document.addEventListener('DOMContentLoaded', function() {
+            // =====================================================
+            // MACBOOK AVAILABILITY SWITCH (ONLY YOU EDIT ON GITHUB)
+            // true  = Available (Green badge + Call to Rent button)
+            // false = Not Available (Red badge + Disabled button)
+            // =====================================================
+            const MAC_AVAILABLE = true;
+
+            const macBadges = document.querySelectorAll('.mac-status-badge');
+            const macButtons = document.querySelectorAll('.mac-rent-btn');
+            const macSubtext = document.querySelector('.mac-subtext');
+
+            if (MAC_AVAILABLE) {
+                macBadges.forEach(badge => {
+                    badge.textContent = '● Available';
+                    badge.className = 'mac-status-badge mac-badge available';
+                });
+                macButtons.forEach(btn => {
+                    btn.textContent = 'Call to Rent';
+                    btn.setAttribute('href', 'tel:+919305491430');
+                    btn.classList.remove('btn-not-available');
+                });
+                if (macSubtext) macSubtext.textContent = 'Available for Rent in Kanpur';
+            } else {
+                macBadges.forEach(badge => {
+                    badge.textContent = '● Not Available';
+                    badge.className = 'mac-status-badge mac-badge not-available';
+                });
+                macButtons.forEach(btn => {
+                    btn.textContent = 'Not Available';
+                    btn.removeAttribute('href');
+                    btn.classList.add('btn-not-available');
+                });
+                if (macSubtext) macSubtext.textContent = 'Currently Out of Stock in Kanpur';
+            }
+
+            // FAQ Toggle Functionality
             const faqItems = document.querySelectorAll('.faq-item');
             
             faqItems.forEach(item => {
                 const question = item.querySelector('.faq-question');
                 
                 question.addEventListener('click', () => {
-                    // Close other open items
                     faqItems.forEach(otherItem => {
                         if (otherItem !== item && otherItem.classList.contains('active')) {
                             otherItem.classList.remove('active');
                         }
                     });
-                    
-                    // Toggle current item
                     item.classList.toggle('active');
                 });
             });
@@ -1327,7 +1400,6 @@
             // Phone number click tracking
             document.querySelectorAll('a[href^="tel:"]').forEach(phoneLink => {
                 phoneLink.addEventListener('click', function() {
-                    // You can add analytics tracking here
                     console.log('Phone number clicked: ' + this.getAttribute('href'));
                 });
             });
@@ -1335,15 +1407,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
